@@ -1,0 +1,26 @@
+The Arduino Mega board has 54 digital I/O pins available. While there are 50 digital signals required for all the relays (16x3 AC + 2 DC), the keypad also requires 8 reserved I/O pins. In order to maximize usability, the SG-Load should be flexible in its configuration and should allow additional resistors to be installed, thus requiring even more I/O pins.
+
+These limitations can be overcome with the use of shift registers, such as the [SN74HC595N](http://www.ti.com/product/sn74hc595) device by Texas Instruments. The benefit of using this integrated circuit (IC) is that it requires only 4 digital input signals to control 8 digital outputs. Multiple ICs can be cascaded to increase the number of digital outputs, as a multiple of 8, using the same 4 input signals, which can be provided by the Arduino. The AC resistors require the larger amount of relay signals, while the DC resistors requires only two signals for the current installation. Thus, we can benefit in using the shift registers to interface with the AC switches and reduce the count of required signals for those switches.The DC relays can continue to be controlled directly by the Arduino.
+
+## Function Overview
+The ability to expand the number of digital outputs comes from the basic functionality of a shift register (SR). The type of SR we are using is *serial-in-parallel-out*. This SR takes a byte at the input pin and each output will take the logic value of the bit corresponding to the output's index, i.e. pin Q_A with a 0 index will take the logic value of bit0 of the input byte, etc.
+
+The 8 output pins can be set ON or OFF in any combination by clocking in the equivalent sequence of bits. This sequence is stored in a latch memory before the outputs are activated. The user can pulse the storage register clock to send those bits in the latch memory to the storage registers and simultaneously activate the output pins.
+
+## Cascading & Implementation
+An SR is composed of several flip-slops (shown in the figure below), which are themselves cascaded and each of which can store a single bit. As the SR receives an input sequence of bits, each bit is passed on to the following flip-flop. As we cascade multiple ICs, we are simply extending the number of flip-flops that take part in this exchange of bits. Adding more ICs requires that the input sequence of bits also becomes extended. Only the first IC in the chain needs to receive the input sequence, the other ICs only need to share a clock signal for shift registers and the storage registers. This allows an easy and simple way to increase the number of outputs, while keeping the required number of input signals the same: a data signal, a shift register clock, a storage register clock, and a shift register clear signal. This implementation allows great flexibility in controlling many digital outputs.
+
+![](images/diagrams/Shift-register-logic-diagram.png)
+
+Considering the cascade of SRs as an interface between the Arduino and the AC relays, we can relate the sequence of input bits to the ON/OFF state of the AC relays. Given the 48 relay inputs, we can label the input sequence bits as `A1, A2, ..., A16, B1, ..., B16, C1, ..., C16`, where `A1` is the bit that corresponds to relay 1 of phase A, and so on. Thus, the Arduino must generate this sequence as an array of 6 bytes. Recalling that the SR will pass an input bit down the cascade of flip-flops, we can see that the bit sequence must be inputted in reverse order, with `C16` inputted first and `A1` inputted last. In doing so, `C16`  will be passed down to the **48th** flip-flop and will hold the value for **relay 16** of **phase C**. Once all the bits have been clocked in, the output can be activated with a tick of the storage register clock, which brings the bits in memory to the output pins. 
+
+As an example, if we wish to turn on 16, 4, & 12 relays for phases A, B, &, C, respectively, we should send a byte sequence of `0x0F, 0xFF, 0x00, 0x04, 0xFF, & 0xFF`, in that order. In this example, the first byte sent (`0x0F`) turns ON **relays 9-12** for **phase C**. The second byte turns ON **relays 1-8** for **phase C**. Bits `C13, C14, C15, C16` have a value of 0 so **relays 13-16** of **phase C** are turned OFF. A similar logic applies to phases A & B for the next 4 bytes in the sequence.
+
+The devices used in the installation are the SN74HC595N shift registers by Texas Instruments. The previously mentioned 4 control signals are provided by the Arduino. The Arduino pins used and their functions are as follows:
+
+* pin 7 (**SER**) - Sends the bit sequence to the SR input
+* pin 6 (**RCLK**) - Activates SR outputs by pulsing the storage register clock
+* pin 5 (**SRCLK**) - Clocks in the bit sequence to internal registers (*flip-flops*)
+* pin 4 (**SRCLR**) - Resets internal registers
+
+In order to cascade the shift registers, the **Q_H'** pin of one shift register device is connected to the **SER** pin of the next device. In addition, the clock signals (**RCLK** & **SRCLK**) are shared between all devices. This is done because we want to activate all the outputs at the same time using a single trigger provided by the Arduino. The **SRCLR** signal is also shared, because this is activated when the user wants to reset the load to the initial state.
