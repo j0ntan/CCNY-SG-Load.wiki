@@ -1,7 +1,8 @@
 This project aims to provide the control system for the DC & 3-phase AC Power Load at the [Smart Grid Lab](http://smartgrid.ccny.cuny.edu/wordpress/) in the [City College of New York](https://www.ccny.cuny.edu/). This Smart Grid Load (**SG-Load**) is one component of the microgrid testbed running at the Smart Grid Lab. The SG-Load utilizes a set of relay switches, operated by a microcontroller and using supporting circuitry, to vary the amount of resistive loading at its terminals. The amount of loading can be set manually according to user input or automatically with a load profile.
 
 For further details about the project, visit the following relevant pages:
-* [Getting Started](Getting-Started)
+* [Install & Run](Install-&-Run)
+* [Usage & Interface](Usage-&-Interface)
 * [Smart Grid Load background](SG-Load-background)
 * [Hardware Components](Hardware-Components)
 * [Contributing](Contributing)
