@@ -4,7 +4,7 @@ For further details about the project, visit the following relevant pages:
 * [Install & Run](Install-&-Run)
 * [Usage & Interface](Usage-&-Interface)
 * [Load Profile Mode](Load-Profile-Mode)
-* [Smart Grid Load background](SG-Load-background)
+* [Motivation & Overview](Motivation-&-Overview)
 * [Hardware Components](Hardware-Components)
 * [Contributing](Contributing)
 * [API Reference](API-Reference)
