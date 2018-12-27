@@ -1,6 +1,6 @@
 An [XBee S1](https://www.digi.com/products/models/xb24-awi-001) device is used to wirelessly send serial input data to the Arduino and control the SG-Load. With this wireless transmission capability, an external device can take the role of the master controller of the SG-Load. At the Smart Grid Lab, a dSPACE controller is used to interface with the SG-Load through the pair of XBees. The **Sender** XBee connects to dSPACE and sends input commands to the Arduino. The **Receiver** XBee connects to the Arduino's Serial port and accepts user input that gets processed.
 
-## AT Mode Operation & Serial Transmission
+## Serial Transmission with AT Mode
 The XBee device can operate under 2 modes for transmission, either AT or API mode. In short, AT mode can be thought of as a “serial transparent link,” where the data sent on one end is received unchanged at the other end of the link. This allows for a simple communication link between two XBee devices. In contrast, the API mode relies on [data framing](http://docs.digi.com/display/RFKitsCommon/XBee+API+mode) and can be used for more complex networks of XBee devices. The SG-Load uses the simpler AT mode to connect the Arduino to a dSPACE controller module.
 
 Using the AT mode, the Arduino can send and receive messages with the XBee using a Serial port. The Arduino is programmed to process text, so the data that is sent through the XBees should be ASCII encoded characters for compatibility.

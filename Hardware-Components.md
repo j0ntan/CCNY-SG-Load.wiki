@@ -15,6 +15,6 @@ The following pages go into relevant details about the hardware used, configurat
 * [Liquid Crystal Display 20x4 Module](LCD)
     * [Hitachi LCD Driver Overview](LCD#hitachi-lcd-driver-overview)
 * [XBee 802.15.4 Wireless Radio Module](XBee)
-    * [AT Mode Operation & Serial Transmission](XBee#at-mode-operation-&-serial-transmission)
+    * [AT Mode Operation & Serial Transmission](XBee#serial-transmission-with-at-mode)
 * [dSPACE CLP1104 Connector Panel](dSPACE)
     * [RS232 Interface for XBee Module](dSPACE#rs232-interface-for-xbee-module)
