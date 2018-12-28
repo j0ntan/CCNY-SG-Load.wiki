@@ -6,5 +6,4 @@ For further details about the project, visit the following relevant pages:
 * [Load Profile Mode](Load-Profile-Mode)
 * [Motivation & Overview](Motivation-&-Overview)
 * [Hardware Components](Hardware-Components)
-* [Contributing](Contributing)
 * [API Reference](API-Reference)
