@@ -1,7 +1,7 @@
 ## Requirements
 The following components are needed to compile and upload the Arduino sketch:
-* [Arduino IDE](https://www.arduino.cc/en/Main/Software) - The Arduino sketch for the installed microcontroller is compiled and uploaded using the Arduino development environment, currently at **version 1.6.7**.
-* [New LiquidCrystal](https://bitbucket.org/fmalpartida/new-liquidcrystal/downloads/) - A 3rd-party LCD library, used to get better performance over the built-in `LCD` library. *Using the built-in* `LCD` *library may still work but has not been tested.* Current using **version 1.3.4** of this library.
+* [Arduino IDE](https://www.arduino.cc/en/Main/Software) - The Arduino sketch for the installed microcontroller is compiled and uploaded using the Arduino development environment, currently at **version 1.8.9**.
+* [New LiquidCrystal](https://bitbucket.org/fmalpartida/new-liquidcrystal/downloads/) - A 3rd-party LCD library, used to get better performance over the built-in `LCD` library. *Using the built-in* `LCD` *library may still work but has not been tested.* Currently using **version 1.5.1** of this library.
 
 This project uses [git](https://git-scm.com/) as the version control system. While git is not required to program the microcontroller, it is needed to update & make changes to this repository.
 
