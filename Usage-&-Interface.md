@@ -60,7 +60,7 @@ The Serial port on the Arduino can accept input from the MGCC through a USB conn
 ## dSPACE Input
 The dSPACE platform uses the Control Desk software to operate the Controller Board and interface with other components of the microgrid. dSPACE can use one of its serial ports to connect to an XBee and control the SG-Load. The details for the Controller Board and its connections to the MGCC or SG-Load can be found in the [dSPACE page](dSPACE.md).
 
-dSPACE can send an input sequence one character at a time. Ending the transmission signals the end of that sequence. A dSPACe transmission requires adjusting two registers, a TX register and a VALUE register. The VALUE register defines what data value will be transmitted. The TX register triggers the Controller Board to begin or end a transmission. Thus, sending an input sequence with dSPACE requires the following steps:
+dSPACE can send an input sequence one character at a time. Ending the transmission signals the end of that sequence. A dSPACE transmission requires adjusting two registers, a TX register and a VALUE register. The VALUE register defines what data value will be transmitted. The TX register triggers the Controller Board to begin or end a transmission. Thus, sending an input sequence with dSPACE requires the following steps:
 
 1. Set the VALUE register to the first *Input Modifier* value (see below)
 2. Begin transmitting by setting the TX registers to a non-zero value
