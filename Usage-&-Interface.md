@@ -33,29 +33,21 @@ Key | main function | alternate function (briefly hold key)
 `*` | **BACKSPACE**; remove last character in sequence | **CANCEL** the current input sequence or **RESET** the load if the input sequence is empty
 `#` | **ENTER**; end current sequence and activate new load state | N/A
 
-## Serial Interface (*XBee/Serial Port*)
-In addition to the keypad, a wired or wireless serial connection can be used to send input to & control the SG-Load. This allows monitoring & controlling multiple components of the microgrid on a single computer designated as the Microgrid Central Controller (MGCC). The serial connection can be in the form of a USB link or a wireless *XBee 802.15.4 S1* module.
+## XBee Serial Interface
+In addition to the keypad, a  wireless serial connection can be used to send input to & control the SG-Load. This allows monitoring & controlling multiple components of the microgrid on a single computer designated as the Microgrid Central Controller (MGCC). The serial connection uses a wireless *XBee 802.15.4 S1* module.
 
-### Common requirements
-Both interfaces use a serial terminal program on the MGCC to send input. Several serial terminal programs are available on the Internet, but the following features are required:
+### Connecting XBee device
+A Receiver XBee is installed in the SG-Load and is connected to the Arduino. A Sender XBee can be connected to the MGCC and used to send input to the SG-Load. An adaptor is required to connect the Sender to the MGCC. The adaptor allows a user to open a serial link and send text through a USB connection to the XBee, where it is transmitted. Further details on the adaptor and the Sender configurations can be found in the [XBee page](XBee.md).
 
-* **input buffer** - The buffer allows the user to adjust the input before sending. It will also send the entire input as a short burst of input data. Without the buffer, the terminal may send each single input character as it is typed and the Arduino will see this as several input attempts of one-character sequences, which is processed as an error.
-* **no line endings** - The terminal may automatically append an OS-dependant line ending (`\n` or `\r\n`) and those characters, which are not in the set of legal characters, will result in an invalid input sequence. The program should be set for *no line endings*.
+### Serial terminal configuration
+After linking the Sender to the MGCC, a serial terminal program can be used to transmit input. Several serial terminal programs are available on the Internet. The following features must be supported for this application:
+* **line editing** - Some terminals will send each character right after they are typed. This is not desired because the Arduino will see this as several input attempts of one-character sequences, which was likely not intended. Line editing allows the user to adjust the input before sending it. Once the input is ready, the terminal can send this sequence serially to the XBee to be transmitted.
+* **no line endings** - The terminal may automatically append a line ending. This line ending can be a "line feed" character (a.k.a. `LF` or `\n`) or "line feed + carriage return" pair (a.k.a. `CRLF` or `\r\n`). Those characters, which are not in the set of legal characters, will be transmitted and  result in an invalid input sequence. Thus, the serial terminal should be set to not append line endings.
+* **9600/8-N-1** - The line speed should be set to 9600 baud and the frame parameters to 8 data bits, no parity, and 1 stop bit, [as usual](https://en.wikipedia.org/wiki/8-N-1).
 
-In addition to the above requirements, both serial interfaces are configured for **8 data bits, no parity, and 1 stop bit**. The baud rate will differ.
-
-Lastly, the following requirements apply to any input sent over either serial interface:
-
+Lastly, the following requirements apply to the input that is sent over the serial interface:
 * **syntax** - The input must have the [syntax](Usage-&-Interface.md#Syntax) for a valid input.
 * **uppercase** - All letters must be in uppercase, according to the set of legal characters.
-
-### Send input over XBee
-In order to link the Sender XBee with the Receiver, an adaptor is required to connect the Sender to the MGCC and the serial interface of the Sender must be properly configured. Further details on the adaptor and the Sender configurations can be found in the [XBee page](XBee.md).
-
-After linking the Sender to the MGCC, a serial terminal program can be used to transmit input. The baud rate for this interface should be set to **9600 baud**.
-
-### Send input over serial port
-The Serial port on the Arduino can accept input from the MGCC through a USB connection. A serial terminal program can be used to send input through this link. The Arduino IDE has a Serial Monitor that can be used, or a third-party serial terminal program can be used to send input. The baud rate for this interface should be set to **19200 baud**
 
 ## dSPACE Input
 The dSPACE platform uses the Control Desk software to operate the Controller Board and interface with other components of the microgrid. dSPACE can use one of its serial ports to connect to an XBee and control the SG-Load. The details for the Controller Board and its connections to the MGCC or SG-Load can be found in the [dSPACE page](dSPACE.md).
