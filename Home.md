@@ -7,4 +7,5 @@ For further details about the project, visit the following relevant pages:
 * [Motivation & Overview](Motivation-&-Overview)
 * [Hardware Components](Hardware-components/Hardware-Components)
 * [API Reference](API-Reference)
+* [Contributing](Contributing)
 * [Future Improvements](Future-Improvements)
