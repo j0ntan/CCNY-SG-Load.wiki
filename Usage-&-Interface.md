@@ -37,7 +37,7 @@ Key | main function | alternate function (briefly hold key)
 In addition to the keypad, a  wireless serial connection can be used to send input to & control the SG-Load. This allows monitoring & controlling multiple components of the microgrid on a single computer designated as the Microgrid Central Controller (MGCC). The serial connection uses a wireless *XBee 802.15.4 S1* module.
 
 ### Connecting XBee device
-A Receiver XBee is installed in the SG-Load and is connected to the Arduino. A Sender XBee can be connected to the MGCC and used to send input to the SG-Load. An adaptor is required to connect the Sender to the MGCC. The adaptor allows a user to open a serial link and send text through a USB connection to the XBee, where it is transmitted. Further details on the adaptor and the Sender configurations can be found in the [XBee page](XBee.md).
+A Receiver XBee is installed in the SG-Load and is connected to the Arduino. A Sender XBee can be connected to the MGCC and used to send input to the SG-Load. An adaptor is required to connect the Sender to the MGCC. The adaptor allows a user to open a serial link and send text through a USB connection to the XBee, where it is transmitted. Further details on the adaptor and the Sender configurations can be found in the [XBee page](Hardware-components/XBee).
 
 ### Serial terminal configuration
 After linking the Sender to the MGCC, a serial terminal program can be used to transmit input. Several serial terminal programs are available on the Internet. The following features must be supported for this application:
@@ -50,7 +50,7 @@ Lastly, the following requirements apply to the input that is sent over the seri
 * **uppercase** - All letters must be in uppercase, according to the set of legal characters.
 
 ## dSPACE Input
-The dSPACE platform uses the Control Desk software to operate the Controller Board and interface with other components of the microgrid. dSPACE can use one of its serial ports to connect to an XBee and control the SG-Load. The details for the Controller Board and its connections to the MGCC or SG-Load can be found in the [dSPACE page](dSPACE.md).
+The dSPACE platform uses the Control Desk software to operate the Controller Board and interface with other components of the microgrid. dSPACE can use one of its serial ports to connect to an XBee and control the SG-Load. The details for the Controller Board and its connections to the MGCC or SG-Load can be found in the [dSPACE page](Hardware-components/dSPACE).
 
 dSPACE can send an input sequence one character at a time. Ending the transmission signals the end of that sequence. A dSPACE transmission requires adjusting two registers, a TX register and a VALUE register. The VALUE register defines what data value will be transmitted. The TX register triggers the Controller Board to begin or end a transmission. Thus, sending an input sequence with dSPACE requires the following steps:
 

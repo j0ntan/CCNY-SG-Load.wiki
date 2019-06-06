@@ -5,6 +5,6 @@ For further details about the project, visit the following relevant pages:
 * [Usage & Interface](Usage-&-Interface)
 * [Load Profile Mode](Load-Profile-Mode)
 * [Motivation & Overview](Motivation-&-Overview)
-* [Hardware Components](Hardware-Components)
+* [Hardware Components](Hardware-components/Hardware-Components)
 * [API Reference](API-Reference)
 * [Future Improvements](Future-Improvements)
