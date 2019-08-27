@@ -98,11 +98,15 @@ A few additional settings can be added to the `settings.json` config file inside
 The CLion IDE works with CMake, which allows for an easier setup when working with the chosen testing framework and all the testing files. There are many configurations we can make to the IDE, but a lot of them are personal preference. The main configuration needed is to set up the toolchain for building the project files.
 
 ## Windows toolchain
-Although CLion may work with several environments, I have chosen to use the [Cygwin](https://cygwin.com/index.html) set of tools. You can follow the [JetBrains guide](https://www.jetbrains.com/help/clion/quick-tutorial-on-configuring-clion-on-windows.html#Cygwin) for installing Cygwin and the required packages.
+Although CLion may work with several environments, I have chosen to use the [MinGW-w64](https://en.wikipedia.org/wiki/MinGW#MinGW-w64) set of tools. There are [several packages](https://mingw-w64.org/doku.php/download) available for Windows, but I've chosen MSYS2 because it has a recent version of GCC and seems to update frequently. Follow the installation instructions on the [MSYS2 home page](http://www.msys2.org). After the core packages have been updated, install all the necessary build tools by running `pacman -S mingw-w64-x86_64-toolchain`. This will ask you to select a package from the group; press Enter to install all by default. Now we can configure the CLion toolchain by following the [JetBrains guide](https://www.jetbrains.com/help/clion/quick-tutorial-on-configuring-clion-on-windows.html#MinGW), starting with step 3. If CLion cannot find the tools after selecting the MinGW Environment, you can browse and select the installation path (`C:\msys64\mingw64` on my machine) in the text field next to the Environment menu.
 
-#### notes on Windows environment
+#### Using Cygwin
+Alternatively, you can use the [Cygwin](https://cygwin.com/index.html) toolchain. Follow the [JetBrains guide](https://www.jetbrains.com/help/clion/quick-tutorial-on-configuring-clion-on-windows.html#Cygwin) for installing Cygwin and the required packages. Although this may be easier *(in my opinion)* to set up , I wouldn't recommend it due to following the issues encountered while using it:
+
 * When reloading the CMake project, a Windows machine may present a warning message regarding `WIN32` not being defined. Several attempts failed at resolving this warning, including following the solutions provided in the message itself. Therefore, we can just ignore this message for now as it does not seem to affect the build process.
 * Although CLion does detect pthread support with Cygwin, some of the tests fail to run correctly. Therefore, we can disable pthread by adding the `-Dgtest_disable_pthreads=ON` CMake option in the settings (*Settings -> Build, Execution, Deployment -> CMake*).
+
+These issues are not present when using the MinGW-w64 toolchain.
 
 ## Linux toolchain
 Ensure that the following tools are installed in your machine:
